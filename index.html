@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>undefined studio — custom apps, websites and systems</title>
+<meta name="description" content="undefined studio builds custom apps, websites, and the systems that connect them.">
+<meta name="theme-color" content="#0B0A12">
+<meta property="og:title" content="undefined studio">
+<meta property="og:description" content="We build custom apps, websites, and the systems that connect them.">
+<meta property="og:url" content="https://undefinedstudiodev.github.io">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0A12;--surface:#241B47;--brand:#6D4AFF;--lav:#B39DFF;--text:#EDEBF5;--muted:rgba(237,235,245,.66);--line:rgba(237,235,245,.09);--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 17px/1.6 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--lav);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--lav)}
+header{position:sticky;top:0;z-index:10;background:rgba(11,10,18,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em}
+.logo svg{width:22px;height:22px}
+.links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:var(--text);font-weight:600;font-size:15px;padding:12px 20px;border-radius:10px;transition:background .15s}
+.btn:hover{background:var(--lav);color:var(--bg)}
+.btn:active{opacity:.85}
+.btn.sm{padding:8px 14px;font-size:14px}
+.ghost{color:var(--muted);font-size:15px;padding:12px 4px}
+.ghost:hover{color:var(--text)}
+section{padding:112px 0;border-top:1px solid var(--line)}
+.hero{border:0;padding:140px 0 120px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(42px,7vw,80px);line-height:1.04;letter-spacing:-.035em;font-weight:700;max-width:13ch;margin:20px 0 24px}
+.hero h1 em{font-style:normal;color:var(--lav)}
+.hero p{font-size:clamp(18px,2.2vw,21px);color:var(--muted);max-width:52ch;margin-bottom:40px}
+.cta{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.orbit{position:absolute;right:-120px;top:60px;width:520px;height:520px;opacity:.55;pointer-events:none}
+h2{font-size:clamp(30px,4.4vw,44px);letter-spacing:-.03em;line-height:1.1;font-weight:700;margin:14px 0 16px}
+.lead{color:var(--muted);max-width:56ch;margin-bottom:56px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:32px 28px;transition:border-color .2s}
+.card:hover{border-color:rgba(179,157,255,.35)}
+.card .ic{display:block;width:40px;height:40px;margin-bottom:28px;color:var(--brand)}
+.card h3{font-size:20px;letter-spacing:-.015em;margin:8px 0 10px}
+.card p{color:var(--muted);font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.steps:before{content:"";position:absolute;top:7px;left:7px;right:calc(33.33% - 7px);height:1px;background:var(--brand)}
+.step{padding-right:32px;position:relative}
+.dot{width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--brand);margin-bottom:28px;position:relative}
+.step:last-child .dot{background:var(--brand)}
+.step h3{font-size:22px;letter-spacing:-.02em;margin:8px 0 10px}
+.step p{color:var(--muted);font-size:16px}
+.note{margin-top:56px;color:var(--muted);font-size:15px;border-left:2px solid var(--brand);padding-left:16px}
+.project{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--lav);border:1px solid rgba(179,157,255,.3);border-radius:999px;padding:6px 12px;margin-bottom:8px}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--brand);animation:p 2s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(109,74,255,.7)}70%{box-shadow:0 0 0 8px rgba(109,74,255,0)}100%{box-shadow:0 0 0 0 rgba(109,74,255,0)}}
+.project ul{list-style:none;margin:24px 0 0}
+.project li{padding:12px 0;border-top:1px solid var(--line);color:var(--muted);font-size:16px;display:flex;gap:12px}
+.project li span{font-family:var(--mono);font-size:13px;color:var(--lav);min-width:28px;padding-top:2px}
+.phone{justify-self:center;width:250px;height:500px;border:1.5px solid rgba(109,74,255,.6);border-radius:36px;padding:28px 20px;display:flex;flex-direction:column;gap:14px;background:linear-gradient(180deg,rgba(36,27,71,.6),rgba(11,10,18,0))}
+.phone .bar{height:10px;border-radius:5px;background:var(--line)}
+.phone .row{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:14px}
+.phone .c{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--brand);flex:none}
+.phone .c.on{background:var(--brand)}
+.faq{max-width:760px}
+details{border-top:1px solid var(--line);padding:22px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font-weight:600;font-size:19px;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-family:var(--mono);color:var(--lav);font-weight:400}
+details[open] summary:after{content:"−"}
+details p{color:var(--muted);margin-top:12px;max-width:60ch}
+.contact{text-align:center}
+.contact h2{font-size:clamp(36px,5.5vw,60px)}
+.contact .lead{margin:0 auto 40px}
+.mail{display:block;font-family:var(--mono);font-size:15px;color:var(--muted);margin-top:20px}
+.mail:hover{color:var(--lav)}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:860px){
+ .links{display:none}
+ .grid,.steps,.project{grid-template-columns:1fr}
+ .steps{gap:40px}.steps:before{display:none}
+ .phone{display:none}
+ section{padding:80px 0}.hero{padding:96px 0 80px}
+ .orbit{display:none}
+}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+ <nav class="wrap">
+  <a class="logo" href="#top" aria-label="undefined studio, home">
+   <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 0h40a30 30 0 0 1 30 30v70H30A30 30 0 0 1 0 70V30A30 30 0 0 1 30 0z" fill="#6D4AFF"/></svg>
+   undefined studio
+  </a>
+  <div class="links"><a href="#services">Services</a><a href="#process">Process</a><a href="#projects">Projects</a><a href="#faq">FAQ</a></div>
+  <a class="btn sm" href="#contact">Start a project</a>
+ </nav>
+</header>
+
+<main id="top">
+ <section class="hero">
+  <svg class="orbit" viewBox="0 0 520 520" fill="none" aria-hidden="true">
+   <circle cx="260" cy="260" r="200" stroke="#241B47" stroke-width="1.5"/>
+   <circle cx="260" cy="260" r="130" stroke="#241B47" stroke-width="1.5" stroke-dasharray="4 8"/>
+   <path d="M150 170 L260 260 L380 200 M260 260 L320 390" stroke="#6D4AFF" stroke-width="1.5" opacity=".7"/>
+   <circle cx="150" cy="170" r="6" fill="#6D4AFF"/><circle cx="260" cy="260" r="8" fill="#6D4AFF"/>
+   <circle cx="380" cy="200" r="6" stroke="#B39DFF" stroke-width="1.5"/><circle cx="320" cy="390" r="6" stroke="#B39DFF" stroke-width="1.5"/>
+  </svg>
+  <div class="wrap">
+   <span class="mono">let studio = undefined;</span>
+   <h1>Three things. <em>That's it.</em></h1>
+   <p>We build custom apps, websites, and the systems that connect them. No agency overhead. Just software built to do exactly one job well.</p>
+   <div class="cta"><a class="btn" href="#contact">Start with a free call →</a><a class="ghost" href="#process">See how we work</a></div>
+  </div>
+ </section>
+
+ <section id="services">
+  <div class="wrap">
+   <span class="mono">01 · SERVICES</span>
+   <h2>What we build</h2>
+   <p class="lead">Not templates. Not plugins. Software built around how you already work.</p>
+   <div class="grid">
+    <article class="card">
+     <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 8c-4 0-5 2-5 5v4c0 2-1 3-3 3 2 0 3 1 3 3v4c0 3 1 5 5 5M26 8c4 0 5 2 5 5v4c0 2 1 3 3 3-2 0-3 1-3 3v4c0 3-1 5-5 5"/></svg>
+     <span class="mono">APPS</span>
+     <h3>Custom apps</h3>
+     <p>Tools built for one job: internal, client-facing, or an MVP. Something you own outright, with no vendor lock-in.</p>
+    </article>
+    <article class="card">
+     <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="8" width="30" height="24" rx="3"/><path d="M5 14h30"/><circle cx="9" cy="11" r=".8" fill="currentColor"/><circle cx="12" cy="11" r=".8" fill="currentColor"/></svg>
+     <span class="mono">WEBSITES</span>
+     <h3>Custom websites</h3>
+     <p>Fast, simple sites built to convert. Every page has a job. No page-builder subscription to keep it running.</p>
+    </article>
+    <article class="card">
+     <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 12L20 28L31 15M10 12L31 15"/><circle cx="10" cy="12" r="3" fill="#241B47"/><circle cx="31" cy="15" r="3" fill="#241B47"/><circle cx="20" cy="28" r="3" fill="currentColor"/></svg>
+     <span class="mono">SYSTEMS</span>
+     <h3>Systems &amp; automation</h3>
+     <p>The boring parts, automated. Invoices, reports, notifications, syncing data between the tools you already use.</p>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section id="process">
+  <div class="wrap">
+   <span class="mono">02 · PROCESS</span>
+   <h2>How a project runs</h2>
+   <p class="lead">No proposals full of buzzwords. Just the steps, in order.</p>
+   <div class="steps">
+    <div class="step"><div class="dot"></div><span class="mono">STEP 1</span><h3>Scope</h3><p>We define exactly what gets built and what doesn't. In writing, before anything starts.</p></div>
+    <div class="step"><div class="dot"></div><span class="mono">STEP 2</span><h3>Build</h3><p>Working versions, not mockups. You see progress every week, not at the end.</p></div>
+    <div class="step"><div class="dot"></div><span class="mono">STEP 3</span><h3>Review &amp; ship</h3><p>You test it before it's final. Changes happen before launch, not after.</p></div>
+   </div>
+   <p class="note">No case studies yet. So the process has to speak for itself. This is it.</p>
+  </div>
+ </section>
+
+ <section id="projects">
+  <div class="wrap project">
+   <div>
+    <span class="mono">03 · PROJECTS</span>
+    <h2>One project. In progress.</h2>
+    <span class="status"><span class="pulse"></span>IN DEVELOPMENT · NOT LAUNCHED YET</span>
+    <p class="lead" style="margin:16px 0 0">Our own product. A habit app organized by life pillars. We're building it the same way we'd build yours.</p>
+    <ul>
+     <li><span>01</span>Habits grouped by the pillars of your life, not one endless list.</li>
+     <li><span>02</span>Pick a habit, check in daily, keep the streak.</li>
+     <li><span>03</span>Not a portfolio of logos. A product we're building in public.</li>
+    </ul>
+   </div>
+   <div class="phone" aria-hidden="true">
+    <div class="bar" style="width:40%"></div>
+    <div class="bar" style="width:70%;background:rgba(109,74,255,.35)"></div>
+    <div class="row"><div class="c on"></div><div class="bar" style="flex:1"></div></div>
+    <div class="row"><div class="c on"></div><div class="bar" style="flex:1"></div></div>
+    <div class="row"><div class="c"></div><div class="bar" style="flex:1"></div></div>
+    <div class="row"><div class="c"></div><div class="bar" style="flex:1"></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="faq">
+  <div class="wrap">
+   <span class="mono">04 · FAQ</span>
+   <h2>Questions, answered</h2>
+   <p class="lead">The things people usually ask before reaching out.</p>
+   <div class="faq">
+    <details><summary>Are you new?</summary><p>Yes. No client roster yet. Check the process and the project above to see how we work.</p></details>
+    <details><summary>How much does it cost?</summary><p>Depends on scope. We quote after a short call, not before.</p></details>
+    <details><summary>How long does it take?</summary><p>Depends on scope, always confirmed upfront. Never a moving deadline.</p></details>
+    <details><summary>Who will I be working with?</summary><p>The person actually building it. No account managers, no hand-offs.</p></details>
+   </div>
+  </div>
+ </section>
+
+ <section id="contact" class="contact">
+  <div class="wrap">
+   <span class="mono">05 · CONTACT</span>
+   <h2>Start with a free call</h2>
+   <p class="lead">We figure out if this is worth building. No pitch, no pressure.</p>
+   <a class="btn" href="mailto:undefinedstudio.dev@gmail.com?subject=New%20project">Tell us what you need →</a>
+   <a class="mail" href="mailto:undefinedstudio.dev@gmail.com">undefinedstudio.dev@gmail.com</a>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap"><span>© 2026 undefined studio</span><span class="mono" style="color:inherit">let studio = defined;</span></div>
+</footer>
+</body>
+</html>
